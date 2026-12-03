@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرات الشباب الثلاثة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>😂 مغامرات الشباب الثلاثة</h1>
+<p>Three Friends. One Big Mess.</p>
+    </header>
+
+    <!-- WORLD MAP -->
+
+<section class="world-map">
+
+    <h2>🌐 EXPLORE THE WORLD</h2>
+
+    <p class="map-description">
+        Choose your destination, Explorer.
+    </p>
+
+    <div class="map-container">
+
+        <div class="location" data-location="city">
+            <span>🌆</span>
+            <h3>Neon City</h3>
+            <p>Difficulty: Easy</p>
+            <button class="explore-button">EXPLORE</button>
+        </div>
+
+        <div class="location" data-location="factory">
+            <span>🏭</span>
+            <h3>Abandoned Factory</h3>
+            <p>Difficulty: Medium</p>
+            <button class="explore-button">EXPLORE</button>
+        </div>
+
+        <div class="location" data-location="lab">
+            <span>🧪</span>
+            <h3>Secret Laboratory</h3>
+            <p>Difficulty: Hard</p>
+            <button class="explore-button">EXPLORE</button>
+        </div>
+
+    </div>
+
+    <div id="locationDetails" class="location-details">
+        <h3 id="locationTitle"></h3>
+
+<p id="locationDescription"></p>
+
+<div class="mission-reward">
+    <p>MISSION REWARD: <span id="missionXP">50 XP</span></p>
+
+    <button id="completeMissionButton">
+        COMPLETE MISSION
+    </button>
+</div>
+
+<p id="missionMessage"></p>
+    </div>
+
+</section>
+
+<!-- BATTLE ARENA -->
+
+<section class="battle-arena">
+
+    <h2>⚔️ BATTLE ARENA</h2>
+
+    <p class="battle-subtitle">
+        A dangerous enemy has appeared!
+    </p>
+
+    <div class="battle-container">
+
+        <div class="fighter player">
+            <div class="fighter-icon">🧑‍🚀</div>
+
+            <h3>CYBER EXPLORER</h3>
+
+            <p>HP: <span id="playerHP">100</span>/100</p>
+
+            <div class="health-bar">
+                <div id="playerHealth" class="health-fill"></div>
+            </div>
+        </div>
+
+        <div class="versus">VS</div>
+
+        <div class="fighter enemy">
+            <div class="fighter-icon">👾</div>
+
+            <h3>CYBER BEAST</h3>
+
+            <p>HP: <span id="enemyHP">100</span>/100</p>
+
+            <div class="health-bar">
+                <div id="enemyHealth" class="health-fill enemy-health"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="battle-controls">
+
+        <button id="attackButton">⚔️ ATTACK</button>
+
+        <button id="restartBattle">🔄 NEW BATTLE</button>
+
+    </div>
+
+    <p id="battleMessage" aria-live="polite">
+        The battle is about to begin...
+    </p>
+
+</section>
+
+
+<!-- THE THREE FRIENDS -->
+
+<section class="friends-section">
+
+    <h2>👥 تعرف على الشباب</h2>
+
+    <p class="friends-subtitle">
+        Three Friends. One Big Mess.
+    </p>
+
+    <div class="friends-container">
+
+        <div class="friend-card">
+            <div class="friend-avatar">😎</div>
+            <h3>همام الصباحي</h3>
+            <p class="friend-role">The Leader</p>
+            <p>
+                يدخل المغامرة أولًا، ويفكر في العواقب لاحقًا!
+            </p>
+        </div>
+
+        <div class="friend-card">
+            <div class="friend-avatar">🧠</div>
+            <h3>صالح العولقي</h3>
+            <p class="friend-role">The Planner</p>
+            <p>
+                لديه خطة عبقرية... غالبًا لا تنجح!
+            </p>
+        </div>
+
+        <div class="friend-card">
+            <div class="friend-avatar">🤨</div>
+            <h3>حسين المظّفري</h3>
+            <p class="friend-role">The Skeptic</p>
+            <p>
+                يشك في كل شيء، حتى في خطط أصدقائه!
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OPENING STORY -->
+
+<section id="storyBox" class="story-box" style="display: none;">
+
+    <h2>🍕 المشهد الأول: كارثة العشاء</h2>
+
+    <div class="story-dialogue">
+        <p id="characterName">همام الصباحي</p>
+
+        <p id="dialogueText">
+            يا شباب... عندي خبر خطير!
+        </p>
+    </div>
+
+    <div id="storyChoices" style="display: none;">
+
+    <p>🤔 ماذا سيفعل همام؟</p>
+
+    <button class="choice-button" data-choice="device">
+        🤖 يضغط زر الجهاز الغامض
+    </button>
+
+    <button class="choice-button" data-choice="food">
+        🍕 يبحث عن العشاء بنفسه
+    </button>
+
+    <button class="choice-button" data-choice="salih">
+        🧠 يترك صالح يضع خطة
+    </button>
+
+    <p id="choiceResult"></p>
+
+    <button id="continueAfterChoice" style="display: none;">
+        متابعة القصة ➜
+    </button>
+
+</div>
+
+<button id="nextDialogueButton">التالي ➜</button>
+
+    <button id="startMissionButton" style="display: none;">
+        ابدأ المهمة 🚀
+    </button>
+
+</section>
+
+    <main>
+
+        <section class="hero">
+            <h2>Welcome, Cyber Explorer</h2>
+            <p>Your adventure begins here.</p>
+
+            <button id="startButton">START ADVENTURE</button>
+
+<div id="missionBox" class="mission-box">
+    <h2>⚠️ MISSION 01</h2>
+    <p>You have entered the Cyber District.</p>
+    <p>Your mission is to find the hidden data terminal.</p>
+
+    <button id="acceptMission">ACCEPT MISSION</button>
+</div>
+<div id="completeBox" class="complete-box">
+
+    <div class="check-icon">✓</div>
+
+    <h2>MISSION COMPLETE!</h2>
+
+    <p class="xp-reward">+50 XP</p>
+    <div id="achievement" class="achievement">
+
+    <div class="trophy">🏆</div>
+
+    <div>
+        <h3>ACHIEVEMENT UNLOCKED!</h3>
+        <p>FIRST STEPS</p>
+        <span>You completed your first mission!</span>
+    </div>
+
+</div>
+
+    <p>The hidden terminal has been discovered.</p>
+
+    <button id="continueButton">CONTINUE</button>
+
+</div>
+        </section>
+
+        <section class="stats">
+
+            <div class="card">
+    <h3>LEVEL</h3>
+    <p id="level">01</p>
+</div>
+
+            <div class="card">
+    <h3>XP</h3>
+    <p id="xp">0 / 100</p>
+</div>
+
+            <div class="card">
+                <h3>MISSIONS</h3>
+                <p>0</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>وذلحين؟ © 2026</p>
+    </footer>
+
+    <script src="main.js"></script>
+
+
+</body>
+</html>
